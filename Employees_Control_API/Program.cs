@@ -1,25 +1,66 @@
-var builder = WebApplication.CreateBuilder(args);
+using System.Reflection;
+using Employees_Control_API.Config;
+using Employees_Control_API.Db;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
-// Add services to the container.
+namespace Employees_Control_API;
 
-builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+public class Program
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    public static void Main(string[] args)
+    {
+        //var test = Environment.GetEnvironmentVariables();
+        
+        
+        var builder = WebApplication.CreateBuilder(args);
+
+        // Add services to the container.
+
+        // builder.Services.AddMediatR(cfg =>
+        // {
+        //     cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
+        // });
+        builder.Services.AddSwaggerGen();
+        
+        builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters()
+                {
+                    ValidateIssuer = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = AuthConfig.ISSUER,
+                    IssuerSigningKey = AuthConfig.GetKey()
+                };
+            });
+        
+        builder.Services.AddDbContext<Nve020226EmployeesControlContext>();
+        
+
+        builder.Services.AddControllers();
+        // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+        builder.Services.AddOpenApi();
+
+        var app = builder.Build();
+
+        // Configure the HTTP request pipeline.
+        if (app.Environment.IsDevelopment())
+        {
+            app.MapOpenApi();
+            app.MapSwagger();
+            app.UseSwaggerUI();
+        }
+
+        app.UseHttpsRedirection();
+
+        app.UseAuthentication();
+        app.UseAuthorization();
+
+
+        app.MapControllers();
+
+        app.Run();
+    }
 }
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
