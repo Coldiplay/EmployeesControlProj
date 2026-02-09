@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Employees_Control_API", "Employees_Control_API\Employees_Control_API.csproj", "{E65B459E-674B-4249-8D92-A22C39236A88}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Employees_Control_App", "Employees_Control_App\Employees_Control_App.csproj", "{F1799069-F492-4C97-8326-FD26A9C300A9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +14,9 @@ Global
 		{E65B459E-674B-4249-8D92-A22C39236A88}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E65B459E-674B-4249-8D92-A22C39236A88}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E65B459E-674B-4249-8D92-A22C39236A88}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F1799069-F492-4C97-8326-FD26A9C300A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F1799069-F492-4C97-8326-FD26A9C300A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F1799069-F492-4C97-8326-FD26A9C300A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F1799069-F492-4C97-8326-FD26A9C300A9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

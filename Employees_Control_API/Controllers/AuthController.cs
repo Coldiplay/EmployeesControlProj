@@ -2,6 +2,8 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using Employees_Control_API.Config;
 using Employees_Control_API.Db;
+using Employees_Control_API.Model;
+using Employees_Control_API.Model.DTO;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -22,11 +24,6 @@ namespace Employees_Control_API.Controllers
         [HttpPost]
         public async Task<ActionResult> Login(string username, string password)
         {
-            // Старый способ
-            // var passwordHash = Encoding.UTF8.GetString(
-            //     SHA256.HashData(Encoding.UTF8.GetBytes(password)));
-            
-            
             var passwordHash = BCrypt.Net.BCrypt.HashPassword(password);
             
             var user = await _db.Credentials.FirstOrDefaultAsync(s=>
@@ -62,15 +59,23 @@ namespace Employees_Control_API.Controllers
             if (claim is null)
                 return Unauthorized();
             
-            var user = await _db.Credentials
+            var credential = await _db.Credentials
                 .Include(e => e.Employee)
+                .Include(e => e.Role)
                 .FirstOrDefaultAsync(s => 
                     s.Id == Convert.ToInt32(claim.Value));
             
-            if (user is null)
+            if (credential is null)
                 return Unauthorized();
             
-            return new OkObjectResult(user);
+            
+
+            
+            return new OkObjectResult(new AuthInfo()
+            {
+                Employee = (EmployeeDTO)credential.Employee,
+                Role = (RoleDTO)credential.Role,
+            });
         }
     }
 }
